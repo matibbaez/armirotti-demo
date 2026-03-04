@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tipografías: Montserrat para títulos (geométrica, limpia), Inter para lectura */
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta de colores extraída del logo de Armirotti */
+  --color-brand-navy: #0a192f; /* Azul oscuro corporativo */
+  --color-brand-red: #e63946; /* Rojo vibrante para acentos y CTA */
+  --color-brand-light: #f8f9fa; /* Gris muy claro para fondos */
+  --color-brand-white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-brand-white);
+    color: var(--color-brand-navy);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* --- Configuración de Lenis --- */
+html.lenis, html.lenis body {
+  height: auto;
+  width: 100%;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Ocultar scrollbar pero permitir scroll (para carrusel mobile si hubiera) */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
